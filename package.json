@@ -1,0 +1,13 @@
+{
+  "name": "thelxie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THELXIE — cinematic aquatic showcase for an AI agent. Vanilla JS + bespoke CSS, GSAP + Lenis.",
+  "type": "module",
+  "scripts": {
+    "dev": "serve -l 4321 .",
+    "start": "serve -l 4321 ."
+  },
+  "keywords": ["awwwards", "gsap", "lenis", "canvas", "showcase", "vanilla-js"],
+  "license": "UNLICENSED"
+}

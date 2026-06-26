@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070F">
+<title>THELXIE — L’agent IA qui vous attire dans son courant</title>
+<meta name="description" content="THELXIE, l’agent IA né des profondeurs. Une intelligence fluide et magnétique qui écoute, comprend le courant, anticipe et agit. Accès anticipé par vagues.">
+<script>document.documentElement.className="js";</script>
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@300,400,500,600&display=swap" rel="stylesheet">
+
+<!-- styles (cascade order matters: tokens → base → animations → components → sections) -->
+<link rel="stylesheet" href="css/tokens.css?v=6">
+<link rel="stylesheet" href="css/base.css?v=6">
+<link rel="stylesheet" href="css/animations.css?v=6">
+<link rel="stylesheet" href="css/components.css?v=6">
+<link rel="stylesheet" href="css/sections.css?v=6">
+
+<!-- Three.js (resolved for the WebGL hero; falls back to Canvas 2D if it fails) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- background -->
+<div class="bg-fixed bg-grad"></div>
+<div class="bg-fixed bg-caustics"></div>
+<div class="bg-fixed bg-godrays"></div>
+<div class="bg-fixed bg-darken"></div>
+<div class="bg-fixed bg-vignette"></div>
+<div class="bg-fixed bg-grain"></div>
+
+<!-- gooey svg filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="thx-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+  <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/>
+  <feBlend in="SourceGraphic" in2="g"/></filter>
+</defs></svg>
+
+<!-- cursor -->
+<div class="cursor-ring" data-cursor-ring></div>
+<div class="cursor-dot" data-cursor-dot></div>
+
+<!-- scroll progress -->
+<div class="progress" aria-hidden="true"><div class="progress__bar" data-progress></div></div>
+
+<!-- preloader -->
+<div class="preloader" data-preloader aria-hidden="true">
+  <div class="preloader__fill" data-pre-fill></div>
+  <div class="preloader__word">THELXIE</div>
+  <div class="preloader__count" data-pre-count>0</div>
+  <div class="preloader__sub">Immersion dans le courant</div>
+</div>
+
+<!-- nav -->
+<nav class="nav" data-nav aria-label="Navigation principale">
+  <a href="#hero" class="brand" data-target="#hero" data-magnetic>
+    <span class="brand__dot"></span><span class="brand__name">THELXIE</span>
+  </a>
+  <div class="nav__links">
+    <a href="#manifeste" class="navlink" data-target="#manifeste">Produit</a>
+    <a href="#capacites" class="navlink" data-target="#capacites">Capacités</a>
+    <a href="#demo" class="navlink" data-target="#demo">Démo</a>
+    <a href="#acces" class="navlink" data-target="#acces">Accès</a>
+  </div>
+  <div class="nav__right">
+    <button class="audio" data-audiotoggle aria-label="Activer ou couper l’ambiance sonore">
+      <span class="audio__bar"></span><span class="audio__bar"></span><span class="audio__bar"></span><span class="audio__bar"></span><span class="audio__bar"></span>
+    </button>
+    <a href="#acces" class="btn btn--sm" data-target="#acces" data-magnetic>Accès anticipé</a>
+  </div>
+</nav>
+
+<main>
+<!-- ========== HERO ========== -->
+<section id="hero" class="hero" data-sec="hero">
+  <div class="hero__panel" data-hero-panel>
+    <canvas class="hero__canvas" data-water-canvas></canvas>
+    <div class="scene2" data-scene2></div>
+    <div class="glowlayer" style="background:radial-gradient(60% 55% at 50% 48%, rgba(63,224,230,.10), transparent 70%)"></div>
+    <div class="hero__tag-corner mono">[ scène · courant abyssal ]</div>
+    <div class="hero__hint" data-magnetic><span class="ping"></span>Plongez</div>
+    <span class="bubble" style="left:14%;bottom:-6%;width:10px;height:10px;background:rgba(174,247,255,.5);box-shadow:0 0 10px rgba(174,247,255,.6);animation:rise 9s ease-in infinite .4s"></span>
+    <span class="bubble" style="left:62%;bottom:-6%;width:6px;height:6px;background:rgba(95,243,215,.5);box-shadow:0 0 8px rgba(95,243,215,.6);animation:rise 11s ease-in infinite 2.2s"></span>
+    <span class="bubble" style="left:84%;bottom:-6%;width:8px;height:8px;background:rgba(174,247,255,.4);box-shadow:0 0 10px rgba(174,247,255,.5);animation:rise 13s ease-in infinite 1.1s"></span>
+  </div>
+
+  <h1 class="hero__title" data-hero-title data-skewy aria-label="THELXIE"><span class="grad">THELXIE</span></h1>
+
+  <div class="hero__cta" data-hero-cta>
+    <p data-hero-fade>L’agent IA qui vous attire dans son courant. <em class="italic" style="color:var(--aqua)">Profond, fluide, magnétique.</em></p>
+    <a class="btn btn--lg" data-hero-fade href="#manifeste" data-target="#manifeste" data-magnetic>
+      Découvrir THELXIE <span class="btn__ico">↓</span>
+    </a>
+  </div>
+
+  <div class="hero__side" data-hero-fade data-parallax="0.25">Thelxiépéia · le chant des profondeurs</div>
+
+  <div class="hero__scroll" data-hero-fade>
+    <span>Défiler</span>
+    <span class="mouse"><i></i></span>
+  </div>
+</section>
+
+<!-- ========== MARQUEE ========== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" data-marquee data-skewy>
+    <span>Intelligence abyssale</span><span class="star">✶</span><span class="hl">THELXIE</span><span class="star">✶</span><span>Le courant vous porte</span><span class="star">✶</span><span class="hl">Agent IA</span><span class="star">✶</span>
+    <span>Intelligence abyssale</span><span class="star">✶</span><span class="hl">THELXIE</span><span class="star">✶</span><span>Le courant vous porte</span><span class="star">✶</span><span class="hl">Agent IA</span><span class="star">✶</span>
+  </div>
+</div>
+
+<!-- ========== MANIFESTE ========== -->
+<section id="manifeste" class="manifeste" data-sec="manifeste">
+  <div class="rise-phrase" data-rise-phrase>
+    <span class="eyebrow" data-reveal>— Manifeste</span>
+    <h2 data-skewy><span class="rise-word">Une</span><span class="rise-word">intelligence</span><span class="rise-word">née</span><span class="rise-word">des</span><span class="rise-word" style="color:var(--cyan);font-style:italic">profondeurs.</span></h2>
+  </div>
+  <div class="grow-wrap" data-grow-wrap>
+    <div class="grow" data-grow>
+      <div class="glowlayer"></div>
+      <span class="bubble" style="left:50%;top:-4%;width:14px;height:14px;background:rgba(174,247,255,.5);box-shadow:0 0 14px rgba(174,247,255,.7);animation:rise 12s ease-in infinite"></span>
+      <span class="bubble" style="left:30%;top:-4%;width:8px;height:8px;background:rgba(95,243,215,.5);box-shadow:0 0 10px rgba(95,243,215,.6);animation:rise 15s ease-in infinite 3s"></span>
+      <span class="bubble" style="left:74%;top:-4%;width:10px;height:10px;background:rgba(174,247,255,.4);box-shadow:0 0 12px rgba(174,247,255,.5);animation:rise 18s ease-in infinite 6s"></span>
+      <div class="grow-cap" data-grow-cap>
+        <p>THELXIE écoute, comprend le courant, et agit <em class="italic" style="color:var(--aqua)">avant même</em> que vous ne le demandiez.</p>
+        <div class="tag">[ flux · scène abyssale ]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ROTATE TITLE ========== -->
+<section class="rotate-sec" data-sec="rotate">
+  <div class="rotate-inner">
+    <span class="eyebrow" data-reveal>— Ce qu’elle fait</span>
+    <h2>
+      <span class="rot-word">Comprendre</span>
+      <span class="rot-word">Anticiper</span>
+      <span class="rot-word">Agir</span>
+      <span class="rot-word">Dialoguer</span>
+    </h2>
+  </div>
+</section>
+
+<!-- ========== CAPACITÉS ========== -->
+<section id="capacites" class="cap" data-sec="capacites">
+  <div class="wrap">
+    <div class="cap__head" data-reveal>
+      <h2>Une profondeur de <em class="italic" style="color:var(--cyan)">capacités</em></h2>
+      <p>Chaque interaction nourrit le courant. THELXIE relie compréhension, anticipation et action dans un même mouvement fluide.</p>
+    </div>
+    <div class="stats" data-reveal>
+      <div class="stat"><div class="stat__n" data-count="0.8" data-suffix="s" data-dec="1">0.8s</div><div class="stat__l">latence perçue</div></div>
+      <div class="stat"><div class="stat__n" data-count="128" data-suffix="+">128+</div><div class="stat__l">intégrations</div></div>
+      <div class="stat"><div class="stat__n" data-count="98" data-suffix="%">98%</div><div class="stat__l">intentions comprises</div></div>
+      <div class="stat"><div class="stat__n">24/7</div><div class="stat__l">dans le courant</div></div>
+    </div>
+
+    <div class="bento" data-bento>
+      <article class="card card--big" data-tilt>
+        <div class="card__bg" style="background:radial-gradient(80% 80% at 18% 12%, rgba(63,224,230,.16), transparent 60%), linear-gradient(120deg, rgba(95,243,215,.10), transparent 55%)"></div>
+        <div class="card__glow" data-glow></div>
+        <div class="card__in">
+          <div class="card__top">
+            <span class="card__num">01</span>
+            <span class="orbit"><i></i><b></b></span>
+          </div>
+          <div>
+            <h3>Compréhension profonde</h3>
+            <p>Elle saisit l’intention, pas seulement les mots. Le sens derrière la demande, le courant sous la surface.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--c" data-tilt>
+        <div class="card__bg" style="background:linear-gradient(130deg, rgba(63,224,230,.12), transparent 60%);animation-duration:14s"></div>
+        <div class="card__glow" data-glow></div>
+        <div class="card__in"><span class="card__num">02</span><h3 class="sm">Anticipation</h3><p>Devine le courant et prépare l’action avant la requête.</p></div>
+      </article>
+
+      <article class="card card--d" data-tilt>
+        <div class="card__bg" style="background:linear-gradient(130deg, rgba(95,243,215,.12), transparent 60%);animation-duration:18s"></div>
+        <div class="card__glow" data-glow></div>
+        <div class="card__in"><span class="card__num">03</span><h3 class="sm">Action fluide</h3><p>Exécute des tâches de bout en bout, sans rupture.</p></div>
+      </article>
+
+      <article class="card card--e" data-tilt>
+        <div class="card__bg" style="background:radial-gradient(70% 90% at 80% 10%, rgba(174,247,255,.10), transparent 60%);animation-duration:15s"></div>
+        <div class="card__glow" data-glow style="background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%), rgba(174,247,255,.22), transparent 62%)"></div>
+        <div class="card__in">
+          <span class="card__num">04</span>
+          <h3 class="sm">Dialogue naturel</h3>
+          <p>Une voix qui envoûte — claire, humaine, jamais robotique.</p>
+          <div class="voicewave"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </article>
+
+      <article class="card card--f" data-tilt>
+        <div class="card__bg" style="background:radial-gradient(80% 80% at 20% 80%, rgba(255,94,138,.14), transparent 60%);animation-duration:17s"></div>
+        <div class="card__glow" data-glow style="background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%), rgba(255,94,138,.22), transparent 62%)"></div>
+        <div class="card__in">
+          <div class="card__top"><span class="card__num" style="color:rgba(255,94,138,.8)">05</span><span class="soon">Bientôt</span></div>
+          <h3 class="sm">Connecté</h3>
+          <p>S’intègre à vos outils et fait circuler le courant partout.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CHANT (STORY) ========== -->
+<section class="chant" data-sec="chant">
+  <div class="chant__stage" data-chant-stage>
+    <div class="distort" data-distort>
+      <div class="glowlayer"></div>
+      <div class="goo">
+        <span style="left:22%;top:28%;width:120px;height:120px;background:rgba(63,224,230,.4)"></span>
+        <span style="left:58%;top:54%;width:90px;height:90px;background:rgba(95,243,215,.34)"></span>
+        <span style="left:40%;top:40%;width:70px;height:70px;background:rgba(174,247,255,.3)"></span>
+      </div>
+      <div class="distort__label">[ le chant · onde vocale ]</div>
+    </div>
+    <h2 class="chant__title">Le chant</h2>
+  </div>
+  <p class="chant__copy" data-reveal>Sa voix n’impose pas — elle attire. Une intelligence qui se déplace comme l’eau : elle épouse votre besoin, le devance, et vous laisse porté par le courant.</p>
+</section>
+
+<!-- ========== DEMO ========== -->
+<section id="demo" class="demo" data-sec="demo">
+  <div class="demo__inner">
+    <div class="demo__head" data-reveal>
+      <span class="eyebrow">— L’agent en action</span>
+      <h2>Lancez une intention.<br><em class="italic" style="color:var(--cyan)">Écoutez le courant répondre.</em></h2>
+    </div>
+    <div class="chat" data-reveal>
+      <div class="chat__bar"><span class="ping"></span><b>THELXIE</b><span>· en ligne dans le courant</span></div>
+      <div class="chat__log" data-chatlog></div>
+      <form class="chat__form" data-chatform>
+        <input class="field" data-chatinput type="text" autocomplete="off" placeholder="Décrivez votre intention…" aria-label="Votre intention">
+        <button class="chat__send" data-chatsend type="submit" data-magnetic>Envoyer →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section id="acces" class="cta" data-sec="cta">
+  <div class="water" data-water>
+    <svg class="water__wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,30 C150,8 300,52 450,30 C600,8 750,52 900,30 C1050,8 1150,40 1200,28 L1200,60 L0,60 Z" fill="rgba(11,74,88,.55)"></path>
+    </svg>
+    <span class="bubble" style="left:18%;bottom:10%;width:10px;height:10px;background:rgba(174,247,255,.5);box-shadow:0 0 12px rgba(174,247,255,.6);animation:rise 10s ease-in infinite"></span>
+    <span class="bubble" style="left:54%;bottom:6%;width:7px;height:7px;background:rgba(95,243,215,.5);box-shadow:0 0 10px rgba(95,243,215,.6);animation:rise 13s ease-in infinite 2s"></span>
+    <span class="bubble" style="left:80%;bottom:8%;width:9px;height:9px;background:rgba(174,247,255,.4);box-shadow:0 0 12px rgba(174,247,255,.5);animation:rise 15s ease-in infinite 4s"></span>
+  </div>
+  <div class="cta__in">
+    <span class="eyebrow" data-reveal>— Prêt à plonger ?</span>
+    <h2 class="cta__word" data-wordmark>THELXIE</h2>
+    <p data-reveal>Rejoignez le courant. L’accès anticipé s’ouvre par vagues.</p>
+    <form class="emailform" data-reveal data-emailform>
+      <div class="fwrap">
+        <input class="field" data-emailinput type="email" autocomplete="email" placeholder="votre@email.com" aria-label="Votre adresse e-mail">
+        <span class="ripple" data-emailripple></span>
+      </div>
+      <button class="btn btn--lg" type="submit" data-magnetic>Rejoindre le courant</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div class="footer__intro">
+      <a href="#hero" class="brand" data-target="#hero"><span class="brand__dot" style="animation:none"></span><span class="brand__name" style="font-size:18px;letter-spacing:.3em;padding-left:.3em">THELXIE</span></a>
+      <p>L’agent IA qui vous attire dans son courant.</p>
+    </div>
+    <div class="footer__cols">
+      <div class="fcol">
+        <b>Produit</b>
+        <a class="flink" href="#manifeste" data-target="#manifeste">Manifeste</a>
+        <a class="flink" href="#capacites" data-target="#capacites">Capacités</a>
+        <a class="flink" href="#demo" data-target="#demo">Démo</a>
+      </div>
+      <div class="fcol">
+        <b>Suivre</b>
+        <a class="flink" href="#acces" data-target="#acces">X / Twitter</a>
+        <a class="flink" href="#acces" data-target="#acces">LinkedIn</a>
+        <a class="flink" href="#acces" data-target="#acces">Discord</a>
+      </div>
+    </div>
+    <button class="totop" data-scrolltop aria-label="Remonter en haut">↑</button>
+  </div>
+  <div class="footer__legal">
+    <span>© 2026 THELXIE — Une intelligence née des profondeurs.</span>
+    <span>Mentions légales · Confidentialité · FR / EN</span>
+  </div>
+</footer>
+
+<!-- ========== SETTINGS ========== -->
+<div class="settings" data-settings>
+  <button class="settings__toggle" data-settings-toggle aria-label="Réglages de l’ambiance" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+  </button>
+  <div class="settings__panel" role="group" aria-label="Ambiance">
+    <h4>Ambiance du courant</h4>
+    <div class="ctrl"><label>Vagues <b data-out="wave">1.0</b></label><input type="range" data-slider="wave" min="0" max="2" step="0.05" value="1"></div>
+    <div class="ctrl"><label>Particules <b data-out="density">1.0</b></label><input type="range" data-slider="density" min="0" max="2" step="0.05" value="1"></div>
+    <div class="ctrl"><label>Profondeur <b data-out="depth">1.0</b></label><input type="range" data-slider="depth" min="0.4" max="1.6" step="0.05" value="1"></div>
+    <div class="ctrl"><label>Vitesse scroll <b data-out="scroll">1.0</b></label><input type="range" data-slider="scroll" min="0.4" max="2" step="0.05" value="1"></div>
+    <div class="ctrl"><label>Glow <b data-out="glow">1.0</b></label><input type="range" data-slider="glow" min="0" max="2" step="0.05" value="1"></div>
+    <div class="ctrl"><label>Grain <b data-out="grain">1.0</b></label><input type="range" data-slider="grain" min="0" max="2" step="0.05" value="1"></div>
+    <button class="settings__reset" data-settings-reset>Réinitialiser</button>
+  </div>
+</div>
+
+<!-- libraries (GSAP 3.13 + plugins, Lenis) then the app entry (ES module) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=10"></script>
+</body>
+</html>

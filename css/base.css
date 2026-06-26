@@ -1,0 +1,66 @@
+/* ============================================================
+   base.css — reset, typography, helpers, fixed background
+   layers, custom cursor, scroll progress, reduced-motion.
+   ============================================================ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--abyss); color:var(--ink); font-family:var(--body); font-weight:400;
+  overflow-x:hidden; line-height:1.5; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+body.lock{overflow:hidden;height:100vh}
+::selection{background:rgba(63,224,230,.32); color:#eafdff}
+:focus-visible{outline:2px solid var(--aqua); outline-offset:3px; border-radius:4px}
+a{color:inherit}
+img,canvas,svg{display:block}
+h1,h2,h3{margin:0; font-family:var(--display); letter-spacing:-.02em}
+p{margin:0}
+input,textarea,button{font-family:inherit}
+input::placeholder,textarea::placeholder{color:rgba(180,222,228,.4)}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--aqua)}
+.mono{font-family:var(--mono)}
+.italic{font-style:italic}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* reveal initial states (only with JS, only with motion) */
+.js [data-reveal],.js [data-rise-word],.js [data-rot-word]{opacity:0}
+.is-ready [data-reveal]{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-reveal],[data-rise-word],[data-rot-word]{opacity:1!important;transform:none!important}
+}
+
+/* ---------------- fixed background depth stack ---------------- */
+.bg-fixed{position:fixed;inset:0;pointer-events:none}
+.bg-grad{z-index:-6;background:
+  radial-gradient(135% 90% at 50% -12%, var(--teal) 0%, var(--deep) 40%, var(--abyss) 78%),
+  radial-gradient(90% 70% at 82% 112%, rgba(63,224,230,.10), transparent 60%),
+  radial-gradient(70% 60% at 12% 8%, rgba(95,243,215,.06), transparent 55%);}
+.bg-caustics{z-index:-5;inset:-25%;opacity:calc(.6*var(--glow));mix-blend-mode:screen;filter:blur(26px);
+  background:
+   radial-gradient(38% 28% at 28% 22%, rgba(63,224,230,.16), transparent 60%),
+   radial-gradient(34% 26% at 72% 38%, rgba(95,243,215,.13), transparent 62%),
+   radial-gradient(30% 30% at 52% 82%, rgba(174,247,255,.10), transparent 60%);
+  animation:caustic 26s ease-in-out infinite alternate}
+.bg-godrays{z-index:-5;opacity:calc(.32*var(--glow));mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 72%); mask-image:linear-gradient(180deg,#000,transparent 72%);
+  background:repeating-linear-gradient(98deg, rgba(174,247,255,.05) 0 2px, transparent 2px 46px);
+  transform-origin:top center; animation:godray 22s ease-in-out infinite alternate}
+.bg-darken{z-index:-4;background:var(--abyss);opacity:calc((var(--depth) - .6)*.42)}
+.bg-vignette{z-index:60;background:radial-gradient(120% 100% at 50% 42%, transparent 52%, rgba(2,6,12,.62) 100%)}
+.bg-grain{z-index:70;inset:-30%;opacity:calc(.05*var(--grain));mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px 220px; animation:grain 7s steps(5) infinite}
+
+/* ---------------- custom cursor ---------------- */
+.cursor-ring,.cursor-dot{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);will-change:transform}
+.cursor-ring{width:40px;height:40px;border:1.5px solid rgba(63,224,230,.6);background:rgba(63,224,230,.04);
+  mix-blend-mode:screen;box-shadow:0 0 26px rgba(63,224,230,.35);transition:border-color .3s,background .3s,width .3s,height .3s}
+.cursor-dot{width:6px;height:6px;background:var(--pearl);box-shadow:0 0 12px rgba(174,247,255,.9)}
+@media (hover:none),(pointer:coarse){.cursor-ring,.cursor-dot{display:none}}
+
+/* ---------------- scroll progress ---------------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:120;pointer-events:none;background:rgba(120,220,230,.07)}
+.progress__bar{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;will-change:transform;
+  background:linear-gradient(90deg,var(--cyan),var(--aqua) 55%,var(--coral));box-shadow:0 0 16px rgba(63,224,230,.6)}

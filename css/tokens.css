@@ -1,0 +1,28 @@
+/* ============================================================
+   tokens.css — design tokens (color, type, motion, layout)
+   The single source of truth for the THELXIE visual language.
+   Slider-driven vars (--wave/--density/--depth/--glow/--grain)
+   are written at runtime by js/core/store.js → applyParams().
+   ============================================================ */
+:root{
+  /* palette — abyssal teal → bioluminescent cyan/aqua, rare siren coral */
+  --abyss:#04070F; --deep:#062B3A; --teal:#0A3D4A; --teal2:#072733;
+  --cyan:#3FE0E6; --aqua:#5FF3D7; --pearl:#aef7ff; --coral:#FF5E8A;
+
+  /* ink / lines */
+  --ink:#cfeaf0; --ink-soft:rgba(207,234,240,.74); --ink-faint:rgba(174,247,255,.5);
+  --line:rgba(120,220,230,.16); --line-2:rgba(120,220,230,.28);
+
+  /* type */
+  --display:'Clash Display',sans-serif; --body:'General Sans',system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* easing */
+  --ease:cubic-bezier(.22,1,.36,1); --ease-org:cubic-bezier(.65,.05,.36,1);
+
+  /* runtime / slider-driven ambience */
+  --glow:1; --wave:1; --density:1; --depth:1; --grain:1;
+
+  /* layout */
+  --maxw:1280px;
+}
